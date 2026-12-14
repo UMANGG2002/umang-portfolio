@@ -288,12 +288,13 @@ ul, ol { list-style: none; }
 
 /* ---------- projects ---------- */
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.project { padding: 30px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.project { padding: 30px; display: flex; flex-direction: column; position: relative; overflow: hidden; animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.95) translateY(14px); } }
 .project::before {
   content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
   background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(139, 92, 246, 0.18), transparent 40%);
 }
-.project:hover { transform: translateY(-6px); border-color: rgba(139, 92, 246, 0.45); box-shadow: 0 30px 60px -25px rgba(139, 92, 246, 0.45); }
+.project:hover { border-color: rgba(139, 92, 246, 0.55); box-shadow: 0 30px 70px -25px rgba(139, 92, 246, 0.5); }
 .project:hover::before { opacity: 1; }
 .project-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
 .tag { font-family: var(--mono); font-size: 0.74rem; color: var(--pink); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -321,7 +322,7 @@ ul, ol { list-style: none; }
 /* ---------- skills ---------- */
 .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .skill-card { padding: 28px; }
-.skill-card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.3); }
+.skill-card:hover { border-color: rgba(34, 211, 238, 0.4); box-shadow: 0 24px 50px -28px rgba(34, 211, 238, 0.45); }
 .skill-card h3 { font-family: var(--display); font-size: 1.1rem; margin-bottom: 18px; }
 .skill-card .chip:hover { color: var(--cyan); border-color: rgba(34, 211, 238, 0.4); }
 
@@ -382,4 +383,82 @@ ul, ol { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
+  .tilt { transform: none !important; }
+  .marquee-track { animation: none; }
 }
+
+/* ---------- scroll progress ---------- */
+.progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+  background: var(--grad); transform-origin: 0 50%; transform: scaleX(0);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.8);
+}
+
+/* ---------- neural canvas ---------- */
+.neural {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+  pointer-events: none; opacity: 0.85;
+}
+.hero { position: relative; }
+.hero-grid { position: relative; z-index: 1; }
+
+/* ---------- scroll hint ---------- */
+.scroll-hint {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); z-index: 2;
+}
+.mouse {
+  display: block; width: 26px; height: 42px; border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.28); position: relative; transition: border-color 0.3s ease;
+}
+.scroll-hint:hover .mouse { border-color: var(--cyan); }
+.mouse > span {
+  position: absolute; top: 8px; left: 50%; width: 4px; height: 8px; margin-left: -2px;
+  border-radius: 2px; background: var(--cyan); animation: wheel 1.8s ease-in-out infinite;
+}
+@keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- marquee ---------- */
+.marquee {
+  overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 15px 0; background: rgba(255, 255, 255, 0.018);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track { display: flex; gap: 42px; width: max-content; animation: slide 46s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span {
+  font-family: var(--mono); font-size: 0.86rem; color: var(--dim); white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.marquee-track span:hover { color: var(--cyan); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- tilt ---------- */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d; transition: transform 0.25s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+/* ---------- magnetic ---------- */
+.magnetic { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), background-position 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+
+/* ---------- project filters ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.filter {
+  font-family: var(--body); font-size: 0.86rem; color: var(--muted); cursor: pointer;
+  padding: 9px 17px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03); transition: all 0.28s ease;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.filter:hover { color: var(--text); border-color: rgba(34, 211, 238, 0.4); transform: translateY(-2px); }
+.filter.on { color: #07080c; background: var(--grad); border-color: transparent; font-weight: 600; }
+.filter .count {
+  font-family: var(--mono); font-size: 0.72rem; padding: 1px 7px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- copy button ---------- */
+.copy-btn { cursor: pointer; font-family: var(--body); }
+.copy-btn.done { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+.contact-raw { margin-top: 16px; color: var(--muted); font-size: 0.92rem; word-break: break-all; }

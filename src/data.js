@@ -9,7 +9,7 @@ export const profile = {
   location: "Ahmedabad, India",
   email: "Umangbaldaniya028@gmail.com",
   phone: "+91 9998116503",
-  linkedin: "https://linkedin.com/in/umang-baldaniya",
+  linkedin: "https://www.linkedin.com/in/umang-baldaniya-3a57561b7/",
   github: "https://github.com/UMANGG2002",
   resumeNote: "Available for AI / ML engineering roles",
 };
